@@ -1,0 +1,23 @@
+transaction_id,user_id,date,type,category,amount,description
+TXN-0001,USR-001,2026-11-01,income,Salary,75000.00,Monthly software engineer salary
+TXN-0002,USR-001,2026-11-02,expense,Housing,22000.00,Monthly apartment rent
+TXN-0003,USR-001,2026-11-04,expense,Food,6500.00,Weekly groceries and produce
+TXN-0004,USR-001,2026-11-05,expense,Utilities,3200.00,Electricity and broadband bill
+TXN-0005,USR-001,2026-11-07,expense,Transport,2800.00,Metro pass and fuel
+TXN-0006,USR-001,2026-11-10,expense,Healthcare,1500.00,Pharmacy and routine checkup
+TXN-0007,USR-001,2026-11-12,expense,Entertainment,2400.00,Streaming and weekend cinema
+TXN-0008,USR-001,2026-11-15,expense,Savings,15000.00,Monthly recurring deposit
+TXN-0009,USR-001,2026-11-18,income,Freelance,12000.00,Weekend UI design project
+TXN-0010,USR-001,2026-11-22,expense,Food,2100.00,Dining out with friends
+TXN-0011,USR-002,2026-11-01,income,Salary,55000.00,Monthly analyst salary
+TXN-0012,USR-002,03/11/2026,expense,rent,"₹16,500.00",Apartment rent transfer
+TXN-0013,USR-002,2026-11-06,expense,groceries,Rs. 5400,Supermarket groceries
+TXN-0014,USR-002,2026-11-09,expense,Transport,2200.00,Bus and cab commute
+TXN-0015,USR-002,2026-11-14,expense,Entertainment,3500.00,Concert tickets
+TXN-0016,USR-002,2026-11-20,expense,Shopping,4200.00,Winter jacket and shoes
+TXN-0017,USR-003,2026-11-01,income,Salary,42000.00,Monthly teaching stipend
+TXN-0018,USR-003,2026-11-03,expense,Housing,12000.00,Shared flat rent
+TXN-0019,USR-003,2026-11-05,expense,Food,4800.00,Monthly mess and groceries
+TXN-0020,USR-003,2026-11-08,expense,Utilities,1800.00,Mobile and electricity bill
+TXN-0021,USR-003,2026-11-11,expense,Transport,1400.00,Local train pass
+TXN-0022,USR-003,2026-11-16,expense,Savings,6000.00,Monthly index fund SIP

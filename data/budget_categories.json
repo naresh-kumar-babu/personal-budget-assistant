@@ -1,0 +1,54 @@
+{
+  "income_categories": [
+    "Salary",
+    "Freelance",
+    "Investments",
+    "Other Income"
+  ],
+  "essential_expense_categories": [
+    "Housing",
+    "Food",
+    "Utilities",
+    "Transport",
+    "Healthcare",
+    "Savings"
+  ],
+  "discretionary_expense_categories": [
+    "Entertainment",
+    "Shopping",
+    "Education",
+    "Other Expense"
+  ],
+  "category_aliases": {
+    "rent": "Housing",
+    "mortgage": "Housing",
+    "housing": "Housing",
+    "groceries": "Food",
+    "grocery": "Food",
+    "dining": "Food",
+    "food": "Food",
+    "electricity": "Utilities",
+    "water": "Utilities",
+    "internet": "Utilities",
+    "utilities": "Utilities",
+    "fuel": "Transport",
+    "commute": "Transport",
+    "transport": "Transport",
+    "medical": "Healthcare",
+    "health": "Healthcare",
+    "healthcare": "Healthcare",
+    "saving": "Savings",
+    "savings": "Savings",
+    "emergency fund": "Savings",
+    "movies": "Entertainment",
+    "entertainment": "Entertainment",
+    "clothes": "Shopping",
+    "shopping": "Shopping",
+    "salary": "Salary",
+    "paycheck": "Salary",
+    "freelance": "Freelance",
+    "consulting": "Freelance",
+    "dividend": "Investments",
+    "investments": "Investments"
+  }
+}
