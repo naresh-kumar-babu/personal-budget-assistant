@@ -1,4 +1,4 @@
-"""Input preprocessing and entity extraction for personal budgeting."""
+"""Input preprocessing, intent classification, and entity extraction for budgeting."""
 
 from __future__ import annotations
 
@@ -13,6 +13,55 @@ _AMOUNT_PATTERN = re.compile(
     r"(?:rs\.?|inr|usd|[$₹€])?\s*(-?\d[\d,]*(?:\.\d+)?)\s*(k)?\b",
     re.IGNORECASE,
 )
+
+_REVISION_KEYWORDS = (
+    "change",
+    "update",
+    "revise",
+    "modify",
+    "correct",
+    "actually",
+    "instead",
+    "set",
+)
+_SUMMARY_KEYWORDS = (
+    "summary",
+    "balance",
+    "total",
+    "overview",
+    "report",
+    "how much",
+    "saving",
+    "breakdown",
+    "status",
+)
+_MISSING_KEYWORDS = ("missing", "left", "remaining", "incomplete", "forgot")
+_INCOME_KEYWORDS = (
+    "income",
+    "earn",
+    "earned",
+    "salary",
+    "paycheck",
+    "freelance",
+    "bonus",
+    "dividend",
+    "stipend",
+    "received",
+)
+_EXPENSE_KEYWORDS = (
+    "spend",
+    "spent",
+    "expense",
+    "pay",
+    "paid",
+    "cost",
+    "bill",
+    "rent",
+    "groceries",
+    "budget",
+)
+_SKIP_KEYWORDS = ("skip", "none", "no", "not applicable", "n/a", "pass")
+_GREETING_KEYWORDS = ("hi", "hello", "hey", "help", "start")
 
 
 @dataclass(frozen=True)
@@ -81,3 +130,61 @@ def extract_category(
             return canonical, tx_type
 
     return None, None
+
+
+def _contains_any(text: str, keywords: tuple[str, ...]) -> bool:
+    lowered = text.lower()
+    return any(re.search(rf"\b{re.escape(kw)}\b", lowered) for kw in keywords)
+
+
+def parse_utterance(
+    text: str, categories_config: dict[str, Any] | None = None
+) -> ParsedUtterance:
+    """Classify user intent and extract budgeting entities from an utterance."""
+    cleaned = preprocess_text(text)
+    if not cleaned:
+        return ParsedUtterance(raw_text=text, cleaned_text="", intent="unknown")
+
+    config = categories_config or load_budget_categories()
+    user_id = extract_user_id(cleaned)
+    amount = extract_amount(cleaned)
+    category, inferred_type = extract_category(cleaned, config)
+
+    if user_id and ("load" in cleaned.lower() or "switch" in cleaned.lower() or "profile" in cleaned.lower()):
+        intent = "load_profile"
+    elif _contains_any(cleaned, _SKIP_KEYWORDS) and amount is None and category is None:
+        intent = "skip_category"
+    elif _contains_any(cleaned, _MISSING_KEYWORDS):
+        intent = "check_missing"
+    elif _contains_any(cleaned, _SUMMARY_KEYWORDS) and amount is None:
+        intent = "query_summary"
+    elif _contains_any(cleaned, _REVISION_KEYWORDS) and (amount is not None or category is not None):
+        intent = "revise_amount"
+    elif inferred_type == "income" or (_contains_any(cleaned, _INCOME_KEYWORDS) and amount is not None):
+        intent = "add_income"
+        inferred_type = "income"
+    elif inferred_type == "expense" or (_contains_any(cleaned, _EXPENSE_KEYWORDS) and amount is not None):
+        intent = "add_expense"
+        inferred_type = "expense"
+    elif amount is not None:
+        intent = "provide_amount"
+    elif _contains_any(cleaned, _GREETING_KEYWORDS):
+        intent = "greeting"
+    else:
+        intent = "unknown"
+
+    return ParsedUtterance(
+        raw_text=text,
+        cleaned_text=cleaned,
+        intent=intent,
+        amount=amount,
+        category=category,
+        tx_type=inferred_type,
+        user_id=user_id,
+        entities={
+            "amount": amount,
+            "category": category,
+            "tx_type": inferred_type,
+            "user_id": user_id,
+        },
+    )
