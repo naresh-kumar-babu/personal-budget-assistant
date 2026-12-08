@@ -1,0 +1,126 @@
+{
+  "n_examples": 61,
+  "intent_accuracy": 1.0,
+  "intent_macro_f1": 1.0,
+  "amount_accuracy": 1.0,
+  "category_accuracy": 0.9836,
+  "frame_accuracy": 0.9836,
+  "per_intent": {
+    "add_expense": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 16
+    },
+    "add_income": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 7
+    },
+    "check_missing": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3
+    },
+    "get_advice": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4
+    },
+    "greeting": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4
+    },
+    "load_profile": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3
+    },
+    "provide_amount": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4
+    },
+    "query_summary": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+    },
+    "revise_amount": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+    },
+    "skip_category": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4
+    },
+    "unknown": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3
+    }
+  },
+  "confusion": {
+    "greeting": {
+      "greeting": 4
+    },
+    "load_profile": {
+      "load_profile": 3
+    },
+    "add_income": {
+      "add_income": 7
+    },
+    "add_expense": {
+      "add_expense": 16
+    },
+    "revise_amount": {
+      "revise_amount": 8
+    },
+    "provide_amount": {
+      "provide_amount": 4
+    },
+    "skip_category": {
+      "skip_category": 4
+    },
+    "check_missing": {
+      "check_missing": 3
+    },
+    "query_summary": {
+      "query_summary": 5
+    },
+    "get_advice": {
+      "get_advice": 4
+    },
+    "unknown": {
+      "unknown": 3
+    }
+  },
+  "errors": [
+    {
+      "text": "how can I save more money?",
+      "gold_intent": "get_advice",
+      "pred_intent": "get_advice",
+      "gold_amount": null,
+      "pred_amount": null,
+      "gold_category": null,
+      "pred_category": "Savings",
+      "intent_ok": true,
+      "amount_ok": true,
+      "category_ok": false,
+      "frame_ok": false
+    }
+  ]
+}

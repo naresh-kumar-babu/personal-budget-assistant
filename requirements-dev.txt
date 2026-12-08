@@ -1,0 +1,4 @@
+# Extra tools used only to regenerate report figures and the DOCX report.
+-r requirements.txt
+matplotlib==3.10.9
+python-docx==1.2.0

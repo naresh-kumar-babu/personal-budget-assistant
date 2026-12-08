@@ -52,3 +52,34 @@ def test_parse_utterance_intents():
 
     p_skip = parse_utterance("skip")
     assert p_skip.intent == "skip_category"
+
+
+def test_extract_amount_indian_multipliers():
+    assert extract_amount("I make 1.2 lakh per month") == 120000.0
+    assert extract_amount("rent is 2 lakhs") == 200000.0
+    assert extract_amount("around 3k") == 3000.0
+
+
+def test_correction_markers_become_revisions():
+    assert parse_utterance("No, my rent is 20000").intent == "revise_amount"
+    assert parse_utterance("sorry, I meant 2500").intent == "revise_amount"
+    assert parse_utterance("my groceries went up to 6000").intent == "revise_amount"
+    # a bare "no" is still a skip, not a revision
+    assert parse_utterance("no").intent == "skip_category"
+
+
+def test_advice_missing_and_summary_are_disambiguated():
+    assert parse_utterance("Any advice on my budget?").intent == "get_advice"
+    assert parse_utterance("how can I save more money?").intent == "get_advice"
+    assert parse_utterance("did I forget anything?").intent == "check_missing"
+    # "left" alone means money left (summary), "left out" means missing categories
+    assert parse_utterance("how much money is left this month?").intent == "query_summary"
+    assert parse_utterance("have I left out any category").intent == "check_missing"
+
+
+def test_new_aliases_and_skip_phrases():
+    p = parse_utterance("petrol is 2500")
+    assert (p.intent, p.category, p.amount) == ("add_expense", "Transport", 2500.0)
+    p = parse_utterance("I want to save 5000 every month")
+    assert (p.intent, p.category) == ("add_expense", "Savings")
+    assert parse_utterance("I don't have that").intent == "skip_category"

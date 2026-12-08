@@ -1,0 +1,61 @@
+{"text": "hello", "intent": "greeting", "amount": null, "category": null}
+{"text": "hi, can you help me with my budget?", "intent": "greeting", "amount": null, "category": null}
+{"text": "hey", "intent": "greeting", "amount": null, "category": null}
+{"text": "start", "intent": "greeting", "amount": null, "category": null}
+{"text": "Load profile USR-001", "intent": "load_profile", "amount": null, "category": null}
+{"text": "switch to USR-003", "intent": "load_profile", "amount": null, "category": null}
+{"text": "please load the profile for usr-002", "intent": "load_profile", "amount": null, "category": null}
+{"text": "My salary is 60000", "intent": "add_income", "amount": 60000, "category": "Salary"}
+{"text": "I earn 45k a month", "intent": "add_income", "amount": 45000, "category": null}
+{"text": "I got 8000 from freelance work", "intent": "add_income", "amount": 8000, "category": "Freelance"}
+{"text": "dividend income of Rs. 1,200", "intent": "add_income", "amount": 1200, "category": "Investments"}
+{"text": "my paycheck is 52,000", "intent": "add_income", "amount": 52000, "category": "Salary"}
+{"text": "I make 1.2 lakh per month as salary", "intent": "add_income", "amount": 120000, "category": "Salary"}
+{"text": "received a stipend of 15000", "intent": "add_income", "amount": 15000, "category": null}
+{"text": "My rent is 15000", "intent": "add_expense", "amount": 15000, "category": "Housing"}
+{"text": "I spend 4500 on groceries", "intent": "add_expense", "amount": 4500, "category": "Food"}
+{"text": "electricity bill is around 1800", "intent": "add_expense", "amount": 1800, "category": "Utilities"}
+{"text": "I pay ₹2,000 for fuel every month", "intent": "add_expense", "amount": 2000, "category": "Transport"}
+{"text": "medical costs are about 1000", "intent": "add_expense", "amount": 1000, "category": "Healthcare"}
+{"text": "I put 10000 into savings", "intent": "add_expense", "amount": 10000, "category": "Savings"}
+{"text": "I want to save 5000 every month", "intent": "add_expense", "amount": 5000, "category": "Savings"}
+{"text": "movies cost me 800", "intent": "add_expense", "amount": 800, "category": "Entertainment"}
+{"text": "spent 3k on clothes", "intent": "add_expense", "amount": 3000, "category": "Shopping"}
+{"text": "my internet is 699", "intent": "add_expense", "amount": 699, "category": "Utilities"}
+{"text": "I spent 500 on the gym", "intent": "add_expense", "amount": 500, "category": null}
+{"text": "I spent money on groceries", "intent": "add_expense", "amount": null, "category": "Food"}
+{"text": "petrol is 2500", "intent": "add_expense", "amount": 2500, "category": "Transport"}
+{"text": "mobile recharge 399", "intent": "add_expense", "amount": 399, "category": "Utilities"}
+{"text": "I pay 3000 for my course fees", "intent": "add_expense", "amount": 3000, "category": "Education"}
+{"text": "eating out is around 2200", "intent": "add_expense", "amount": 2200, "category": "Food"}
+{"text": "Change my rent to 18000", "intent": "revise_amount", "amount": 18000, "category": "Housing"}
+{"text": "Actually make it 5000", "intent": "revise_amount", "amount": 5000, "category": null}
+{"text": "update food to 7000", "intent": "revise_amount", "amount": 7000, "category": "Food"}
+{"text": "No, my rent is 20000", "intent": "revise_amount", "amount": 20000, "category": "Housing"}
+{"text": "sorry, I meant 2500", "intent": "revise_amount", "amount": 2500, "category": null}
+{"text": "correct the transport amount to 1500", "intent": "revise_amount", "amount": 1500, "category": "Transport"}
+{"text": "set savings to 12000 instead", "intent": "revise_amount", "amount": 12000, "category": "Savings"}
+{"text": "my groceries went up to 6000", "intent": "revise_amount", "amount": 6000, "category": "Food"}
+{"text": "2500", "intent": "provide_amount", "amount": 2500, "category": null}
+{"text": "about 1,800", "intent": "provide_amount", "amount": 1800, "category": null}
+{"text": "Rs. 750", "intent": "provide_amount", "amount": 750, "category": null}
+{"text": "around 3k", "intent": "provide_amount", "amount": 3000, "category": null}
+{"text": "skip", "intent": "skip_category", "amount": null, "category": null}
+{"text": "none", "intent": "skip_category", "amount": null, "category": null}
+{"text": "not applicable", "intent": "skip_category", "amount": null, "category": null}
+{"text": "I don't have that", "intent": "skip_category", "amount": null, "category": null}
+{"text": "What categories are missing?", "intent": "check_missing", "amount": null, "category": null}
+{"text": "did I forget anything?", "intent": "check_missing", "amount": null, "category": null}
+{"text": "which essentials have I not entered yet", "intent": "check_missing", "amount": null, "category": null}
+{"text": "Show my budget summary", "intent": "query_summary", "amount": null, "category": null}
+{"text": "what's my balance", "intent": "query_summary", "amount": null, "category": null}
+{"text": "how much money is left at the end of the month?", "intent": "query_summary", "amount": null, "category": null}
+{"text": "give me a breakdown of my expenses", "intent": "query_summary", "amount": null, "category": null}
+{"text": "what are my total expenses", "intent": "query_summary", "amount": null, "category": null}
+{"text": "Any advice on my budget?", "intent": "get_advice", "amount": null, "category": null}
+{"text": "how can I save more money?", "intent": "get_advice", "amount": null, "category": null}
+{"text": "suggest where I should cut back", "intent": "get_advice", "amount": null, "category": null}
+{"text": "give me some recommendations", "intent": "get_advice", "amount": null, "category": null}
+{"text": "asdfgh", "intent": "unknown", "amount": null, "category": null}
+{"text": "what is the weather today", "intent": "unknown", "amount": null, "category": null}
+{"text": "tell me a joke", "intent": "unknown", "amount": null, "category": null}

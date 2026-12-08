@@ -1,0 +1,340 @@
+{
+  "n_examples": 61,
+  "intent_accuracy": 0.7541,
+  "intent_macro_f1": 0.7084,
+  "amount_accuracy": 0.9836,
+  "category_accuracy": 0.918,
+  "frame_accuracy": 0.7213,
+  "per_intent": {
+    "add_expense": {
+      "precision": 0.8571,
+      "recall": 0.75,
+      "f1": 0.8,
+      "support": 16
+    },
+    "add_income": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 7
+    },
+    "check_missing": {
+      "precision": 0.5,
+      "recall": 0.3333,
+      "f1": 0.4,
+      "support": 3
+    },
+    "get_advice": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 4
+    },
+    "greeting": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4
+    },
+    "load_profile": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3
+    },
+    "provide_amount": {
+      "precision": 0.4444,
+      "recall": 1.0,
+      "f1": 0.6154,
+      "support": 4
+    },
+    "query_summary": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8889,
+      "support": 5
+    },
+    "revise_amount": {
+      "precision": 1.0,
+      "recall": 0.625,
+      "f1": 0.7692,
+      "support": 8
+    },
+    "skip_category": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571,
+      "support": 4
+    },
+    "unknown": {
+      "precision": 0.3,
+      "recall": 1.0,
+      "f1": 0.4615,
+      "support": 3
+    }
+  },
+  "confusion": {
+    "greeting": {
+      "greeting": 4
+    },
+    "load_profile": {
+      "load_profile": 3
+    },
+    "add_income": {
+      "add_income": 7
+    },
+    "add_expense": {
+      "add_expense": 12,
+      "provide_amount": 4
+    },
+    "revise_amount": {
+      "revise_amount": 5,
+      "add_expense": 2,
+      "provide_amount": 1
+    },
+    "provide_amount": {
+      "provide_amount": 4
+    },
+    "skip_category": {
+      "skip_category": 3,
+      "unknown": 1
+    },
+    "check_missing": {
+      "check_missing": 1,
+      "unknown": 2
+    },
+    "query_summary": {
+      "query_summary": 4,
+      "check_missing": 1
+    },
+    "get_advice": {
+      "unknown": 4
+    },
+    "unknown": {
+      "unknown": 3
+    }
+  },
+  "errors": [
+    {
+      "text": "I make 1.2 lakh per month as salary",
+      "gold_intent": "add_income",
+      "pred_intent": "add_income",
+      "gold_amount": 120000,
+      "pred_amount": 1.2,
+      "gold_category": "Salary",
+      "pred_category": "Salary",
+      "intent_ok": true,
+      "amount_ok": false,
+      "category_ok": true,
+      "frame_ok": false
+    },
+    {
+      "text": "I want to save 5000 every month",
+      "gold_intent": "add_expense",
+      "pred_intent": "provide_amount",
+      "gold_amount": 5000,
+      "pred_amount": 5000.0,
+      "gold_category": "Savings",
+      "pred_category": null,
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": false,
+      "frame_ok": false
+    },
+    {
+      "text": "petrol is 2500",
+      "gold_intent": "add_expense",
+      "pred_intent": "provide_amount",
+      "gold_amount": 2500,
+      "pred_amount": 2500.0,
+      "gold_category": "Transport",
+      "pred_category": null,
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": false,
+      "frame_ok": false
+    },
+    {
+      "text": "mobile recharge 399",
+      "gold_intent": "add_expense",
+      "pred_intent": "provide_amount",
+      "gold_amount": 399,
+      "pred_amount": 399.0,
+      "gold_category": "Utilities",
+      "pred_category": null,
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": false,
+      "frame_ok": false
+    },
+    {
+      "text": "I pay 3000 for my course fees",
+      "gold_intent": "add_expense",
+      "pred_intent": "add_expense",
+      "gold_amount": 3000,
+      "pred_amount": 3000.0,
+      "gold_category": "Education",
+      "pred_category": null,
+      "intent_ok": true,
+      "amount_ok": true,
+      "category_ok": false,
+      "frame_ok": false
+    },
+    {
+      "text": "eating out is around 2200",
+      "gold_intent": "add_expense",
+      "pred_intent": "provide_amount",
+      "gold_amount": 2200,
+      "pred_amount": 2200.0,
+      "gold_category": "Food",
+      "pred_category": null,
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": false,
+      "frame_ok": false
+    },
+    {
+      "text": "No, my rent is 20000",
+      "gold_intent": "revise_amount",
+      "pred_intent": "add_expense",
+      "gold_amount": 20000,
+      "pred_amount": 20000.0,
+      "gold_category": "Housing",
+      "pred_category": "Housing",
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": true,
+      "frame_ok": false
+    },
+    {
+      "text": "sorry, I meant 2500",
+      "gold_intent": "revise_amount",
+      "pred_intent": "provide_amount",
+      "gold_amount": 2500,
+      "pred_amount": 2500.0,
+      "gold_category": null,
+      "pred_category": null,
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": true,
+      "frame_ok": false
+    },
+    {
+      "text": "my groceries went up to 6000",
+      "gold_intent": "revise_amount",
+      "pred_intent": "add_expense",
+      "gold_amount": 6000,
+      "pred_amount": 6000.0,
+      "gold_category": "Food",
+      "pred_category": "Food",
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": true,
+      "frame_ok": false
+    },
+    {
+      "text": "I don't have that",
+      "gold_intent": "skip_category",
+      "pred_intent": "unknown",
+      "gold_amount": null,
+      "pred_amount": null,
+      "gold_category": null,
+      "pred_category": null,
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": true,
+      "frame_ok": false
+    },
+    {
+      "text": "did I forget anything?",
+      "gold_intent": "check_missing",
+      "pred_intent": "unknown",
+      "gold_amount": null,
+      "pred_amount": null,
+      "gold_category": null,
+      "pred_category": null,
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": true,
+      "frame_ok": false
+    },
+    {
+      "text": "which essentials have I not entered yet",
+      "gold_intent": "check_missing",
+      "pred_intent": "unknown",
+      "gold_amount": null,
+      "pred_amount": null,
+      "gold_category": null,
+      "pred_category": null,
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": true,
+      "frame_ok": false
+    },
+    {
+      "text": "how much money is left at the end of the month?",
+      "gold_intent": "query_summary",
+      "pred_intent": "check_missing",
+      "gold_amount": null,
+      "pred_amount": null,
+      "gold_category": null,
+      "pred_category": null,
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": true,
+      "frame_ok": false
+    },
+    {
+      "text": "Any advice on my budget?",
+      "gold_intent": "get_advice",
+      "pred_intent": "unknown",
+      "gold_amount": null,
+      "pred_amount": null,
+      "gold_category": null,
+      "pred_category": null,
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": true,
+      "frame_ok": false
+    },
+    {
+      "text": "how can I save more money?",
+      "gold_intent": "get_advice",
+      "pred_intent": "unknown",
+      "gold_amount": null,
+      "pred_amount": null,
+      "gold_category": null,
+      "pred_category": null,
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": true,
+      "frame_ok": false
+    },
+    {
+      "text": "suggest where I should cut back",
+      "gold_intent": "get_advice",
+      "pred_intent": "unknown",
+      "gold_amount": null,
+      "pred_amount": null,
+      "gold_category": null,
+      "pred_category": null,
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": true,
+      "frame_ok": false
+    },
+    {
+      "text": "give me some recommendations",
+      "gold_intent": "get_advice",
+      "pred_intent": "unknown",
+      "gold_amount": null,
+      "pred_amount": null,
+      "gold_category": null,
+      "pred_category": null,
+      "intent_ok": false,
+      "amount_ok": true,
+      "category_ok": true,
+      "frame_ok": false
+    }
+  ]
+}

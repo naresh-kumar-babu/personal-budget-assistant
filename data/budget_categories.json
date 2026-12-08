@@ -49,6 +49,26 @@
     "freelance": "Freelance",
     "consulting": "Freelance",
     "dividend": "Investments",
-    "investments": "Investments"
+    "investments": "Investments",
+    "petrol": "Transport",
+    "diesel": "Transport",
+    "mobile": "Utilities",
+    "phone": "Utilities",
+    "recharge": "Utilities",
+    "broadband": "Utilities",
+    "electricity bill": "Utilities",
+    "eating out": "Food",
+    "dining out": "Food",
+    "restaurant": "Food",
+    "restaurants": "Food",
+    "education": "Education",
+    "course": "Education",
+    "course fees": "Education",
+    "courses": "Education",
+    "save": "Savings",
+    "medicine": "Healthcare",
+    "medicines": "Healthcare",
+    "doctor": "Healthcare",
+    "pharmacy": "Healthcare"
   }
 }

@@ -1,0 +1,1122 @@
+{
+  "metrics": {
+    "scenarios": 13,
+    "scenarios_passed": 13,
+    "task_success_rate": 1.0,
+    "scenario_pass_rate": 1.0,
+    "use_case_pass_rate": 1.0,
+    "turns": 61,
+    "turn_action_accuracy": 1.0,
+    "avg_turns_per_scenario": 4.69,
+    "latency_ms": {
+      "repeats": 5,
+      "timed_turns": 305,
+      "mean": 0.3607,
+      "median": 0.2356,
+      "p95": 1.7504,
+      "max": 2.8229,
+      "run_mean_stdev": 0.0079
+    },
+    "deterministic_across_repeats": true
+  },
+  "environment": {
+    "python": "3.12.10",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "cpu_count": 8,
+    "timestamp_utc": "2026-12-08T02:40:31+00:00"
+  },
+  "scenarios": [
+    {
+      "id": "UC1",
+      "category": "Use case",
+      "title": "Guided budget collection from scratch",
+      "expected_behaviour": "Bot collects income first, then asks for each essential category in order, accepts bare numbers and full sentences as answers, lets the user skip one, announces completion and shows a summary.",
+      "turns": [
+        {
+          "user": "Hi",
+          "bot": "Hi! I'm your personal budget assistant. I'll help you build a monthly budget from your income and expenses, point out essential categories you haven't covered, and update everything when amounts change.\nYou can tell me things like:\n  - 'My salary is 60000'\n  - 'I spend 4500 on groceries'\n  - 'Change my rent to 18000' or 'Actually make it 5000'\n  - 'What am I missing?' / 'Show my summary' / 'Any advice?'\n  - 'Load profile USR-002' to start from a synthetic profile\n  - 'reset' to start over",
+          "intent": "greeting",
+          "action": "greet",
+          "expected_action": "greet",
+          "action_ok": true
+        },
+        {
+          "user": "My salary is 65000",
+          "bot": "Got it - Salary: Rs 65,000.00 per month (income). You haven't told me about Housing yet - how much do you spend on Housing per month? (say 'skip' if it doesn't apply)",
+          "intent": "add_income",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "18000",
+          "bot": "Got it - Housing: Rs 18,000.00 per month (expense). You haven't told me about Food yet - how much do you spend on Food per month? (say 'skip' if it doesn't apply)",
+          "intent": "provide_amount",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "I spend about 7000 on groceries",
+          "bot": "Got it - Food: Rs 7,000.00 per month (expense). You haven't told me about Utilities yet - how much do you spend on Utilities per month? (say 'skip' if it doesn't apply)",
+          "intent": "provide_amount",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "electricity and internet come to 2500",
+          "bot": "Got it - Utilities: Rs 2,500.00 per month (expense). You haven't told me about Transport yet - how much do you spend on Transport per month? (say 'skip' if it doesn't apply)",
+          "intent": "provide_amount",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "metro pass is 1200",
+          "bot": "Got it - Transport: Rs 1,200.00 per month (expense). You haven't told me about Healthcare yet - how much do you spend on Healthcare per month? (say 'skip' if it doesn't apply)",
+          "intent": "provide_amount",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "skip",
+          "bot": "Okay, I'll leave Healthcare out of your budget. You haven't told me about Savings yet - how much do you put into Savings each month? (say 'skip' if it doesn't apply)",
+          "intent": "skip_category",
+          "action": "skip",
+          "expected_action": "skip",
+          "action_ok": true
+        },
+        {
+          "user": "10000",
+          "bot": "Got it - Savings: Rs 10,000.00 per month (expense). Your budget now covers every essential category. Say 'advice' for recommendations or 'summary' for an overview.",
+          "intent": "provide_amount",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "show my summary",
+          "bot": "Budget summary:\n  Income: Rs 65,000.00\n    - Salary: Rs 65,000.00\n  Expenses: Rs 38,700.00\n    - Housing: Rs 18,000.00\n    - Savings: Rs 10,000.00\n    - Food: Rs 7,000.00\n    - Utilities: Rs 2,500.00\n    - Transport: Rs 1,200.00\n  Net balance: Rs 26,300.00 (surplus)",
+          "intent": "query_summary",
+          "action": "summary",
+          "expected_action": "summary",
+          "action_ok": true
+        }
+      ],
+      "checks": {
+        "income": true,
+        "expenses": true,
+        "skipped": true
+      },
+      "final_state": {
+        "user_id": null,
+        "income": {
+          "Salary": 65000.0
+        },
+        "expenses": {
+          "Housing": 18000.0,
+          "Food": 7000.0,
+          "Utilities": 2500.0,
+          "Transport": 1200.0,
+          "Savings": 10000.0
+        },
+        "skipped": [
+          "Healthcare"
+        ],
+        "revisions": []
+      },
+      "expected_final": {
+        "income": {
+          "Salary": 65000
+        },
+        "expenses": {
+          "Housing": 18000,
+          "Food": 7000,
+          "Utilities": 2500,
+          "Transport": 1200,
+          "Savings": 10000
+        },
+        "skipped": [
+          "Healthcare"
+        ]
+      },
+      "state_ok": true,
+      "actions_ok": true,
+      "passed": true,
+      "latencies_ms": [
+        0.3206999999747495,
+        0.2496999995855731,
+        0.252599999839731,
+        0.3505000004224712,
+        0.20199999926262535,
+        0.35460000071907416,
+        0.12280000009923242,
+        0.2672000000529806,
+        0.24339999981748406
+      ]
+    },
+    {
+      "id": "UC2",
+      "category": "Use case",
+      "title": "Detect and fill missing categories in a loaded profile",
+      "expected_behaviour": "Loading USR-002 reveals missing essentials (Utilities, Healthcare, Savings); the bot asks about each, accepts an answer, a skip, and a savings statement, then gives advice.",
+      "turns": [
+        {
+          "user": "Load profile USR-002",
+          "bot": "Loaded profile USR-002 (6 transactions). Income Rs 55,000.00, expenses Rs 31,800.00, net Rs 23,200.00. You haven't told me about Utilities yet - how much do you spend on Utilities per month? (say 'skip' if it doesn't apply)",
+          "intent": "load_profile",
+          "action": "load_profile",
+          "expected_action": "load_profile",
+          "action_ok": true
+        },
+        {
+          "user": "what am I missing?",
+          "bot": "You haven't added these essential categories yet: Utilities, Healthcare, Savings. Let's start with Utilities - how much do you spend on Utilities per month? (say 'skip' if it doesn't apply)",
+          "intent": "check_missing",
+          "action": "ask_missing",
+          "expected_action": "ask_missing",
+          "action_ok": true
+        },
+        {
+          "user": "my electricity bill is 1600",
+          "bot": "Got it - Utilities: Rs 1,600.00 per month (expense). You haven't told me about Healthcare yet - how much do you spend on Healthcare per month? (say 'skip' if it doesn't apply)",
+          "intent": "provide_amount",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "none",
+          "bot": "Okay, I'll leave Healthcare out of your budget. You haven't told me about Savings yet - how much do you put into Savings each month? (say 'skip' if it doesn't apply)",
+          "intent": "skip_category",
+          "action": "skip",
+          "expected_action": "skip",
+          "action_ok": true
+        },
+        {
+          "user": "I'd like to save 8000",
+          "bot": "Got it - Savings: Rs 8,000.00 per month (expense). Your budget now covers every essential category. Say 'advice' for recommendations or 'summary' for an overview.",
+          "intent": "provide_amount",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "any advice?",
+          "bot": "Budget check (50/30/20 guideline):\n  Needs Rs 25,700 (47%) | Wants Rs 7,700 (14%) | Savings Rs 8,000 (15%) | Unallocated Rs 13,600\n  [*] You save 15% of income (target: 20%).\nRecommendations:\n  1. Move Rs 3,000 of your unallocated surplus into Savings each month to reach the 20% target (Rs 11,000).\n(Guidance is based on general 50/30/20 rules of thumb, not personal financial advice.)",
+          "intent": "get_advice",
+          "action": "advice",
+          "expected_action": "advice",
+          "action_ok": true
+        }
+      ],
+      "checks": {
+        "user_id": true,
+        "income": true,
+        "expenses": true,
+        "skipped": true
+      },
+      "final_state": {
+        "user_id": "USR-002",
+        "income": {
+          "Salary": 55000.0
+        },
+        "expenses": {
+          "Housing": 16500.0,
+          "Food": 5400.0,
+          "Transport": 2200.0,
+          "Entertainment": 3500.0,
+          "Shopping": 4200.0,
+          "Utilities": 1600.0,
+          "Savings": 8000.0
+        },
+        "skipped": [
+          "Healthcare"
+        ],
+        "revisions": []
+      },
+      "expected_final": {
+        "user_id": "USR-002",
+        "income": {
+          "Salary": 55000
+        },
+        "expenses": {
+          "Housing": 16500,
+          "Food": 5400,
+          "Transport": 2200,
+          "Entertainment": 3500,
+          "Shopping": 4200,
+          "Utilities": 1600,
+          "Savings": 8000
+        },
+        "skipped": [
+          "Healthcare"
+        ]
+      },
+      "state_ok": true,
+      "actions_ok": true,
+      "passed": true,
+      "latencies_ms": [
+        1.83279999964725,
+        0.22819999958301196,
+        0.1900000006571645,
+        0.1083999995898921,
+        0.23189999956230167,
+        0.16789999972388614
+      ]
+    },
+    {
+      "id": "UC3",
+      "category": "Use case",
+      "title": "Apply user corrections and revisions",
+      "expected_behaviour": "Context-dependent ('make it ...'), conversational ('no wait ...') and explicit ('change ... to ...') corrections overwrite the right category; a duplicate entry triggers a replace/add/keep question.",
+      "turns": [
+        {
+          "user": "My salary is 50000",
+          "bot": "Got it - Salary: Rs 50,000.00 per month (income). You haven't told me about Housing yet - how much do you spend on Housing per month? (say 'skip' if it doesn't apply)",
+          "intent": "add_income",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "my rent is 12000",
+          "bot": "Got it - Housing: Rs 12,000.00 per month (expense). You haven't told me about Food yet - how much do you spend on Food per month? (say 'skip' if it doesn't apply)",
+          "intent": "provide_amount",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "Actually make it 13500",
+          "bot": "Updated Housing from Rs 12,000.00 to Rs 13,500.00. Your net balance is now Rs 36,500.00. You haven't told me about Food yet - how much do you spend on Food per month? (say 'skip' if it doesn't apply)",
+          "intent": "revise_amount",
+          "action": "revise_amount",
+          "expected_action": "revise_amount",
+          "action_ok": true
+        },
+        {
+          "user": "groceries 5000",
+          "bot": "Got it - Food: Rs 5,000.00 per month (expense). You haven't told me about Utilities yet - how much do you spend on Utilities per month? (say 'skip' if it doesn't apply)",
+          "intent": "provide_amount",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "no wait, groceries are 5500",
+          "bot": "Updated Food from Rs 5,000.00 to Rs 5,500.00. Your net balance is now Rs 31,000.00. You haven't told me about Utilities yet - how much do you spend on Utilities per month? (say 'skip' if it doesn't apply)",
+          "intent": "revise_amount",
+          "action": "revise_amount",
+          "expected_action": "revise_amount",
+          "action_ok": true
+        },
+        {
+          "user": "I spent 6000 on food",
+          "bot": "You already have Food at Rs 5,500.00. Should I replace it with Rs 6,000.00, add it on top (total Rs 11,500.00), or keep the current amount? (replace / add / keep)",
+          "intent": "add_expense",
+          "action": "confirm_replace",
+          "expected_action": "confirm_replace",
+          "action_ok": true
+        },
+        {
+          "user": "replace",
+          "bot": "Updated Food from Rs 5,500.00 to Rs 6,000.00. Your net balance is now Rs 30,500.00. You haven't told me about Utilities yet - how much do you spend on Utilities per month? (say 'skip' if it doesn't apply)",
+          "intent": "confirm",
+          "action": "revise_amount",
+          "expected_action": "revise_amount",
+          "action_ok": true
+        },
+        {
+          "user": "change my salary to 52000",
+          "bot": "Updated Salary from Rs 50,000.00 to Rs 52,000.00. Your net balance is now Rs 32,500.00. You haven't told me about Utilities yet - how much do you spend on Utilities per month? (say 'skip' if it doesn't apply)",
+          "intent": "revise_amount",
+          "action": "revise_amount",
+          "expected_action": "revise_amount",
+          "action_ok": true
+        },
+        {
+          "user": "summary",
+          "bot": "Budget summary:\n  Income: Rs 52,000.00\n    - Salary: Rs 52,000.00\n  Expenses: Rs 19,500.00\n    - Housing: Rs 13,500.00\n    - Food: Rs 6,000.00\n  Net balance: Rs 32,500.00 (surplus)\n  Still missing: Utilities, Transport, Healthcare, Savings",
+          "intent": "query_summary",
+          "action": "summary",
+          "expected_action": "summary",
+          "action_ok": true
+        }
+      ],
+      "checks": {
+        "income": true,
+        "expenses": true
+      },
+      "final_state": {
+        "user_id": null,
+        "income": {
+          "Salary": 52000.0
+        },
+        "expenses": {
+          "Housing": 13500.0,
+          "Food": 6000.0
+        },
+        "skipped": [],
+        "revisions": [
+          {
+            "category": "Housing",
+            "tx_type": "expense",
+            "old": 12000.0,
+            "new": 13500.0
+          },
+          {
+            "category": "Food",
+            "tx_type": "expense",
+            "old": 5000.0,
+            "new": 5500.0
+          },
+          {
+            "category": "Food",
+            "tx_type": "expense",
+            "old": 5500.0,
+            "new": 6000.0
+          },
+          {
+            "category": "Salary",
+            "tx_type": "income",
+            "old": 50000.0,
+            "new": 52000.0
+          }
+        ]
+      },
+      "expected_final": {
+        "income": {
+          "Salary": 52000
+        },
+        "expenses": {
+          "Housing": 13500,
+          "Food": 6000
+        }
+      },
+      "state_ok": true,
+      "actions_ok": true,
+      "passed": true,
+      "latencies_ms": [
+        0.2919999997175182,
+        0.25240000013582176,
+        0.26980000075127464,
+        0.1664000001255772,
+        0.172299999576353,
+        0.22249999983614543,
+        0.23210000017570565,
+        0.1799000001483364,
+        0.17190000016853446
+      ]
+    },
+    {
+      "id": "UC4",
+      "category": "Use case",
+      "title": "Profile summary, advice and acting on the advice",
+      "expected_behaviour": "Loads USR-003, skips the one missing category, shows a breakdown, gives a 50/30/20 recommendation with a concrete amount, the user applies it, and the re-check reports the budget is on track.",
+      "turns": [
+        {
+          "user": "load the USR-003 profile",
+          "bot": "Loaded profile USR-003 (6 transactions). Income Rs 42,000.00, expenses Rs 26,000.00, net Rs 16,000.00. You haven't told me about Healthcare yet - how much do you spend on Healthcare per month? (say 'skip' if it doesn't apply)",
+          "intent": "load_profile",
+          "action": "load_profile",
+          "expected_action": "load_profile",
+          "action_ok": true
+        },
+        {
+          "user": "skip",
+          "bot": "Okay, I'll leave Healthcare out of your budget. Your budget now covers every essential category. Say 'advice' for recommendations or 'summary' for an overview.",
+          "intent": "skip_category",
+          "action": "skip",
+          "expected_action": "skip",
+          "action_ok": true
+        },
+        {
+          "user": "give me a breakdown",
+          "bot": "Budget summary (USR-003):\n  Income: Rs 42,000.00\n    - Salary: Rs 42,000.00\n  Expenses: Rs 26,000.00\n    - Housing: Rs 12,000.00\n    - Savings: Rs 6,000.00\n    - Food: Rs 4,800.00\n    - Utilities: Rs 1,800.00\n    - Transport: Rs 1,400.00\n  Net balance: Rs 16,000.00 (surplus)",
+          "intent": "query_summary",
+          "action": "summary",
+          "expected_action": "summary",
+          "action_ok": true
+        },
+        {
+          "user": "any tips to save more?",
+          "bot": "Budget check (50/30/20 guideline):\n  Needs Rs 20,000 (48%) | Wants Rs 0 (0%) | Savings Rs 6,000 (14%) | Unallocated Rs 16,000\n  [*] You save 14% of income (target: 20%).\nRecommendations:\n  1. Move Rs 2,400 of your unallocated surplus into Savings each month to reach the 20% target (Rs 8,400).\n(Guidance is based on general 50/30/20 rules of thumb, not personal financial advice.)",
+          "intent": "get_advice",
+          "action": "advice",
+          "expected_action": "advice",
+          "action_ok": true
+        },
+        {
+          "user": "set savings to 8400",
+          "bot": "Updated Savings from Rs 6,000.00 to Rs 8,400.00. Your net balance is now Rs 13,600.00.",
+          "intent": "revise_amount",
+          "action": "revise_amount",
+          "expected_action": "revise_amount",
+          "action_ok": true
+        },
+        {
+          "user": "advice",
+          "bot": "Budget check (50/30/20 guideline):\n  Needs Rs 20,000 (48%) | Wants Rs 0 (0%) | Savings Rs 8,400 (20%) | Unallocated Rs 13,600\n  [ok] Your budget is within the 50/30/20 guideline.\nRecommendations:\n  1. You meet the savings target; your remaining Rs 13,600 surplus could build an emergency fund or go towards a goal.\n(Guidance is based on general 50/30/20 rules of thumb, not personal financial advice.)",
+          "intent": "get_advice",
+          "action": "advice",
+          "expected_action": "advice",
+          "action_ok": true
+        }
+      ],
+      "checks": {
+        "user_id": true,
+        "income": true,
+        "expenses": true,
+        "skipped": true,
+        "final_reply": true
+      },
+      "final_state": {
+        "user_id": "USR-003",
+        "income": {
+          "Salary": 42000.0
+        },
+        "expenses": {
+          "Housing": 12000.0,
+          "Food": 4800.0,
+          "Utilities": 1800.0,
+          "Transport": 1400.0,
+          "Savings": 8400.0
+        },
+        "skipped": [
+          "Healthcare"
+        ],
+        "revisions": [
+          {
+            "category": "Savings",
+            "tx_type": "expense",
+            "old": 6000.0,
+            "new": 8400.0
+          }
+        ]
+      },
+      "expected_final": {
+        "user_id": "USR-003",
+        "income": {
+          "Salary": 42000
+        },
+        "expenses": {
+          "Housing": 12000,
+          "Food": 4800,
+          "Utilities": 1800,
+          "Transport": 1400,
+          "Savings": 8400
+        },
+        "skipped": [
+          "Healthcare"
+        ]
+      },
+      "state_ok": true,
+      "actions_ok": true,
+      "passed": true,
+      "latencies_ms": [
+        1.7542999994475394,
+        0.1430000002073939,
+        0.2209999993283418,
+        0.3012999995917198,
+        0.2395999999862397,
+        0.1807000007829629
+      ]
+    },
+    {
+      "id": "UC5",
+      "category": "Use case",
+      "title": "Clarify missing or invalid information and recover",
+      "expected_behaviour": "An unknown category and a missing amount are asked for; an invalid (negative) answer is rejected while the question stays open; gibberish gets help; the conversation recovers and completes.",
+      "turns": [
+        {
+          "user": "I spent 450 on the gym",
+          "bot": "Which category is Rs 450.00 for? Please choose a category: Housing, Food, Utilities, Transport, Healthcare, Savings, Entertainment, Shopping, Education, Other Expense. (Say 'other' if none fits, or 'skip' to cancel.)",
+          "intent": "add_expense",
+          "action": "ask_category",
+          "expected_action": "ask_category",
+          "action_ok": true
+        },
+        {
+          "user": "entertainment",
+          "bot": "Got it - Entertainment: Rs 450.00 per month (expense). What is your monthly income? (e.g. 'My salary is 60000')",
+          "intent": "provide_category",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "I pay rent",
+          "bot": "How much do you spend on housing per month?",
+          "intent": "add_expense",
+          "action": "ask_amount",
+          "expected_action": "ask_amount",
+          "action_ok": true
+        },
+        {
+          "user": "-15000",
+          "bot": "Amounts must be greater than zero, but I read -15000. Please give a positive monthly amount.",
+          "intent": "clarify",
+          "action": "reprompt",
+          "expected_action": "reprompt",
+          "action_ok": true
+        },
+        {
+          "user": "15000",
+          "bot": "Got it - Housing: Rs 15,000.00 per month (expense). What is your monthly income? (e.g. 'My salary is 60000')",
+          "intent": "provide_amount",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "blah blah",
+          "bot": "Sorry, I didn't understand that. You can tell me things like:\n  - 'My salary is 60000'\n  - 'I spend 4500 on groceries'\n  - 'Change my rent to 18000' or 'Actually make it 5000'\n  - 'What am I missing?' / 'Show my summary' / 'Any advice?'\n  - 'Load profile USR-002' to start from a synthetic profile\n  - 'reset' to start over",
+          "intent": "unknown",
+          "action": "fallback",
+          "expected_action": "fallback",
+          "action_ok": true
+        },
+        {
+          "user": "my salary is 40000",
+          "bot": "Got it - Salary: Rs 40,000.00 per month (income). You haven't told me about Food yet - how much do you spend on Food per month? (say 'skip' if it doesn't apply)",
+          "intent": "add_income",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        }
+      ],
+      "checks": {
+        "income": true,
+        "expenses": true
+      },
+      "final_state": {
+        "user_id": null,
+        "income": {
+          "Salary": 40000.0
+        },
+        "expenses": {
+          "Entertainment": 450.0,
+          "Housing": 15000.0
+        },
+        "skipped": [],
+        "revisions": []
+      },
+      "expected_final": {
+        "income": {
+          "Salary": 40000
+        },
+        "expenses": {
+          "Entertainment": 450,
+          "Housing": 15000
+        }
+      },
+      "state_ok": true,
+      "actions_ok": true,
+      "passed": true,
+      "latencies_ms": [
+        0.36579999959940324,
+        0.15330000042013125,
+        0.22730000000592554,
+        0.2407000001767301,
+        0.23299999975279206,
+        0.22150000040710438,
+        0.18360000012762612
+      ]
+    },
+    {
+      "id": "NEG1",
+      "category": "Negative",
+      "title": "Empty, whitespace-only and over-long input",
+      "expected_behaviour": "Each input is rejected with a reprompt and the state stays empty.",
+      "turns": [
+        {
+          "user": "",
+          "bot": "I didn't catch anything there. You can tell me things like:\n  - 'My salary is 60000'\n  - 'I spend 4500 on groceries'\n  - 'Change my rent to 18000' or 'Actually make it 5000'\n  - 'What am I missing?' / 'Show my summary' / 'Any advice?'\n  - 'Load profile USR-002' to start from a synthetic profile\n  - 'reset' to start over",
+          "intent": "empty",
+          "action": "reprompt",
+          "expected_action": "reprompt",
+          "action_ok": true
+        },
+        {
+          "user": "    ",
+          "bot": "I didn't catch anything there. You can tell me things like:\n  - 'My salary is 60000'\n  - 'I spend 4500 on groceries'\n  - 'Change my rent to 18000' or 'Actually make it 5000'\n  - 'What am I missing?' / 'Show my summary' / 'Any advice?'\n  - 'Load profile USR-002' to start from a synthetic profile\n  - 'reset' to start over",
+          "intent": "empty",
+          "action": "reprompt",
+          "expected_action": "reprompt",
+          "action_ok": true
+        },
+        {
+          "user": "LONG_INPUT_600",
+          "bot": "That message is too long (600 characters). Please keep it under 500 and mention one amount at a time.",
+          "intent": "too_long",
+          "action": "reprompt",
+          "expected_action": "reprompt",
+          "action_ok": true
+        }
+      ],
+      "checks": {
+        "income": true,
+        "expenses": true
+      },
+      "final_state": {
+        "user_id": null,
+        "income": {},
+        "expenses": {},
+        "skipped": [],
+        "revisions": []
+      },
+      "expected_final": {
+        "income": {},
+        "expenses": {}
+      },
+      "state_ok": true,
+      "actions_ok": true,
+      "passed": true,
+      "latencies_ms": [
+        0.004000000444648322,
+        0.002099999619531445,
+        0.00399999953515362
+      ]
+    },
+    {
+      "id": "NEG2",
+      "category": "Negative",
+      "title": "Negative, zero and implausibly large amounts",
+      "expected_behaviour": "Amounts <= 0 or above Rs 1 crore are rejected with an explanation; nothing is stored.",
+      "turns": [
+        {
+          "user": "I spent -500 on food",
+          "bot": "Amounts must be greater than zero, but I read -500. Please give a positive monthly amount.",
+          "intent": "add_expense",
+          "action": "error",
+          "expected_action": "error",
+          "action_ok": true
+        },
+        {
+          "user": "my rent is 0",
+          "bot": "Amounts must be greater than zero, but I read 0. Please give a positive monthly amount.",
+          "intent": "add_expense",
+          "action": "error",
+          "expected_action": "error",
+          "action_ok": true
+        },
+        {
+          "user": "rent is 50000000",
+          "bot": "Rs 5,00,00,000.00 looks too large for one monthly amount. Please check the number and try again.",
+          "intent": "add_expense",
+          "action": "error",
+          "expected_action": "error",
+          "action_ok": true
+        }
+      ],
+      "checks": {
+        "income": true,
+        "expenses": true
+      },
+      "final_state": {
+        "user_id": null,
+        "income": {},
+        "expenses": {},
+        "skipped": [],
+        "revisions": []
+      },
+      "expected_final": {
+        "income": {},
+        "expenses": {}
+      },
+      "state_ok": true,
+      "actions_ok": true,
+      "passed": true,
+      "latencies_ms": [
+        0.2544999997553532,
+        0.23299999975279206,
+        0.2376000002186629
+      ]
+    },
+    {
+      "id": "NEG3",
+      "category": "Negative",
+      "title": "Unknown synthetic profile",
+      "expected_behaviour": "The bot reports the profile does not exist and lists available profiles; no profile is loaded.",
+      "turns": [
+        {
+          "user": "load profile USR-777",
+          "bot": "I couldn't find profile USR-777. Available profiles: USR-001, USR-002, USR-003.",
+          "intent": "load_profile",
+          "action": "error",
+          "expected_action": "error",
+          "action_ok": true
+        }
+      ],
+      "checks": {
+        "user_id": true,
+        "income": true,
+        "expenses": true
+      },
+      "final_state": {
+        "user_id": null,
+        "income": {},
+        "expenses": {},
+        "skipped": [],
+        "revisions": []
+      },
+      "expected_final": {
+        "user_id": null,
+        "income": {},
+        "expenses": {}
+      },
+      "state_ok": true,
+      "actions_ok": true,
+      "passed": true,
+      "latencies_ms": [
+        1.729900000100315
+      ]
+    },
+    {
+      "id": "NEG4",
+      "category": "Negative",
+      "title": "Repeated unusable answers to a clarification question",
+      "expected_behaviour": "The bot re-asks twice, then abandons the question gracefully instead of looping; nothing is stored.",
+      "turns": [
+        {
+          "user": "I spent 900 on stuff",
+          "bot": "Which category is Rs 900.00 for? Please choose a category: Housing, Food, Utilities, Transport, Healthcare, Savings, Entertainment, Shopping, Education, Other Expense. (Say 'other' if none fits, or 'skip' to cancel.)",
+          "intent": "add_expense",
+          "action": "ask_category",
+          "expected_action": "ask_category",
+          "action_ok": true
+        },
+        {
+          "user": "hmm",
+          "bot": "Please choose a category: Housing, Food, Utilities, Transport, Healthcare, Savings, Entertainment, Shopping, Education, Other Expense. (Say 'other' if none fits, or 'skip' to cancel.)",
+          "intent": "clarify",
+          "action": "reprompt",
+          "expected_action": "reprompt",
+          "action_ok": true
+        },
+        {
+          "user": "dunno",
+          "bot": "Please choose a category: Housing, Food, Utilities, Transport, Healthcare, Savings, Entertainment, Shopping, Education, Other Expense. (Say 'other' if none fits, or 'skip' to cancel.)",
+          "intent": "clarify",
+          "action": "reprompt",
+          "expected_action": "reprompt",
+          "action_ok": true
+        },
+        {
+          "user": "whatever",
+          "bot": "Let's leave that for now. You can tell me things like:\n  - 'My salary is 60000'\n  - 'I spend 4500 on groceries'\n  - 'Change my rent to 18000' or 'Actually make it 5000'\n  - 'What am I missing?' / 'Show my summary' / 'Any advice?'\n  - 'Load profile USR-002' to start from a synthetic profile\n  - 'reset' to start over",
+          "intent": "unresolved",
+          "action": "abandon",
+          "expected_action": "abandon",
+          "action_ok": true
+        }
+      ],
+      "checks": {
+        "income": true,
+        "expenses": true
+      },
+      "final_state": {
+        "user_id": null,
+        "income": {},
+        "expenses": {},
+        "skipped": [],
+        "revisions": []
+      },
+      "expected_final": {
+        "income": {},
+        "expenses": {}
+      },
+      "state_ok": true,
+      "actions_ok": true,
+      "passed": true,
+      "latencies_ms": [
+        0.3507000001263805,
+        0.250199999754841,
+        0.24620000021968735,
+        0.23950000013428507
+      ]
+    },
+    {
+      "id": "EDGE1",
+      "category": "Edge",
+      "title": "Topic change while a question is pending",
+      "expected_behaviour": "A summary request abandons the pending amount question; a later complete statement is recorded normally.",
+      "turns": [
+        {
+          "user": "I spent money on fuel",
+          "bot": "How much do you spend on transport per month?",
+          "intent": "add_expense",
+          "action": "ask_amount",
+          "expected_action": "ask_amount",
+          "action_ok": true
+        },
+        {
+          "user": "what's my balance",
+          "bot": "Your budget is empty so far. You can tell me things like:\n  - 'My salary is 60000'\n  - 'I spend 4500 on groceries'\n  - 'Change my rent to 18000' or 'Actually make it 5000'\n  - 'What am I missing?' / 'Show my summary' / 'Any advice?'\n  - 'Load profile USR-002' to start from a synthetic profile\n  - 'reset' to start over",
+          "intent": "query_summary",
+          "action": "summary",
+          "expected_action": "summary",
+          "action_ok": true
+        },
+        {
+          "user": "petrol is 2000",
+          "bot": "Got it - Transport: Rs 2,000.00 per month (expense). What is your monthly income? (e.g. 'My salary is 60000')",
+          "intent": "add_expense",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        }
+      ],
+      "checks": {
+        "income": true,
+        "expenses": true
+      },
+      "final_state": {
+        "user_id": null,
+        "income": {},
+        "expenses": {
+          "Transport": 2000.0
+        },
+        "skipped": [],
+        "revisions": []
+      },
+      "expected_final": {
+        "income": {},
+        "expenses": {
+          "Transport": 2000
+        }
+      },
+      "state_ok": true,
+      "actions_ok": true,
+      "passed": true,
+      "latencies_ms": [
+        0.3510000005917391,
+        0.20059999951627105,
+        0.2585000002000015
+      ]
+    },
+    {
+      "id": "EDGE2",
+      "category": "Edge",
+      "title": "Indian number formats and currency symbols",
+      "expected_behaviour": "'1.5 lakh', '₹35,000' and '12k' are parsed to 150000, 35000 and 12000.",
+      "turns": [
+        {
+          "user": "my salary is 1.5 lakh",
+          "bot": "Got it - Salary: Rs 1,50,000.00 per month (income). You haven't told me about Housing yet - how much do you spend on Housing per month? (say 'skip' if it doesn't apply)",
+          "intent": "add_income",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "rent ₹35,000",
+          "bot": "Got it - Housing: Rs 35,000.00 per month (expense). You haven't told me about Food yet - how much do you spend on Food per month? (say 'skip' if it doesn't apply)",
+          "intent": "provide_amount",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        },
+        {
+          "user": "food 12k",
+          "bot": "Got it - Food: Rs 12,000.00 per month (expense). You haven't told me about Utilities yet - how much do you spend on Utilities per month? (say 'skip' if it doesn't apply)",
+          "intent": "provide_amount",
+          "action": "set_amount",
+          "expected_action": "set_amount",
+          "action_ok": true
+        }
+      ],
+      "checks": {
+        "income": true,
+        "expenses": true
+      },
+      "final_state": {
+        "user_id": null,
+        "income": {
+          "Salary": 150000.0
+        },
+        "expenses": {
+          "Housing": 35000.0,
+          "Food": 12000.0
+        },
+        "skipped": [],
+        "revisions": []
+      },
+      "expected_final": {
+        "income": {
+          "Salary": 150000
+        },
+        "expenses": {
+          "Housing": 35000,
+          "Food": 12000
+        }
+      },
+      "state_ok": true,
+      "actions_ok": true,
+      "passed": true,
+      "latencies_ms": [
+        0.3044000004592817,
+        0.3455000005487818,
+        0.23400000009132782
+      ]
+    },
+    {
+      "id": "EDGE3",
+      "category": "Edge",
+      "title": "Duplicate entry: add on top, then keep",
+      "expected_behaviour": "A second amount for an existing category asks replace/add/keep; 'add' sums the amounts and 'keep' leaves them unchanged.",
+      "turns": [
+        {
+          "user": "Load profile USR-001",
+          "bot": "Loaded profile USR-001 (10 transactions). Income Rs 87,000.00, expenses Rs 55,500.00, net Rs 31,500.00. Your budget now covers every essential category. Say 'advice' for recommendations or 'summary' for an overview.",
+          "intent": "load_profile",
+          "action": "load_profile",
+          "expected_action": "load_profile",
+          "action_ok": true
+        },
+        {
+          "user": "I spent 2000 on food",
+          "bot": "You already have Food at Rs 8,600.00. Should I replace it with Rs 2,000.00, add it on top (total Rs 10,600.00), or keep the current amount? (replace / add / keep)",
+          "intent": "add_expense",
+          "action": "confirm_replace",
+          "expected_action": "confirm_replace",
+          "action_ok": true
+        },
+        {
+          "user": "add it on top",
+          "bot": "Added Rs 2,000.00 to Food; it is now Rs 10,600.00.",
+          "intent": "confirm",
+          "action": "add_on_top",
+          "expected_action": "add_on_top",
+          "action_ok": true
+        },
+        {
+          "user": "I spent 500 on food",
+          "bot": "You already have Food at Rs 10,600.00. Should I replace it with Rs 500.00, add it on top (total Rs 11,100.00), or keep the current amount? (replace / add / keep)",
+          "intent": "add_expense",
+          "action": "confirm_replace",
+          "expected_action": "confirm_replace",
+          "action_ok": true
+        },
+        {
+          "user": "keep",
+          "bot": "Okay, keeping Food at Rs 10,600.00.",
+          "intent": "confirm",
+          "action": "keep",
+          "expected_action": "keep",
+          "action_ok": true
+        }
+      ],
+      "checks": {
+        "user_id": true,
+        "income": true,
+        "expenses": true
+      },
+      "final_state": {
+        "user_id": "USR-001",
+        "income": {
+          "Salary": 75000.0,
+          "Freelance": 12000.0
+        },
+        "expenses": {
+          "Housing": 22000.0,
+          "Food": 10600.0,
+          "Utilities": 3200.0,
+          "Transport": 2800.0,
+          "Healthcare": 1500.0,
+          "Entertainment": 2400.0,
+          "Savings": 15000.0
+        },
+        "skipped": [],
+        "revisions": [
+          {
+            "category": "Food",
+            "tx_type": "expense",
+            "old": 8600.0,
+            "new": 10600.0
+          }
+        ]
+      },
+      "expected_final": {
+        "user_id": "USR-001",
+        "income": {
+          "Salary": 75000,
+          "Freelance": 12000
+        },
+        "expenses": {
+          "Housing": 22000,
+          "Food": 10600,
+          "Utilities": 3200,
+          "Transport": 2800,
+          "Healthcare": 1500,
+          "Entertainment": 2400,
+          "Savings": 15000
+        }
+      },
+      "state_ok": true,
+      "actions_ok": true,
+      "passed": true,
+      "latencies_ms": [
+        2.8228999999555526,
+        0.29489999997167615,
+        0.29910000012023374,
+        0.22649999937129905,
+        0.21719999949709745
+      ]
+    },
+    {
+      "id": "EDGE4",
+      "category": "Edge",
+      "title": "Reset clears the session",
+      "expected_behaviour": "'start over' discards the loaded profile and budget.",
+      "turns": [
+        {
+          "user": "Load profile USR-001",
+          "bot": "Loaded profile USR-001 (10 transactions). Income Rs 87,000.00, expenses Rs 55,500.00, net Rs 31,500.00. Your budget now covers every essential category. Say 'advice' for recommendations or 'summary' for an overview.",
+          "intent": "load_profile",
+          "action": "load_profile",
+          "expected_action": "load_profile",
+          "action_ok": true
+        },
+        {
+          "user": "start over",
+          "bot": "Okay, I've cleared your budget. What is your monthly income?",
+          "intent": "reset",
+          "action": "reset",
+          "expected_action": "reset",
+          "action_ok": true
+        }
+      ],
+      "checks": {
+        "user_id": true,
+        "income": true,
+        "expenses": true
+      },
+      "final_state": {
+        "user_id": null,
+        "income": {},
+        "expenses": {},
+        "skipped": [],
+        "revisions": []
+      },
+      "expected_final": {
+        "user_id": null,
+        "income": {},
+        "expenses": {}
+      },
+      "state_ok": true,
+      "actions_ok": true,
+      "passed": true,
+      "latencies_ms": [
+        1.8008999995799968,
+        0.006599999323952943
+      ]
+    }
+  ]
+}

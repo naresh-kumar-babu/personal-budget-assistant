@@ -1,0 +1,205 @@
+[
+  {
+    "id": "UC1",
+    "category": "Use case",
+    "title": "Guided budget collection from scratch",
+    "expected_behaviour": "Bot collects income first, then asks for each essential category in order, accepts bare numbers and full sentences as answers, lets the user skip one, announces completion and shows a summary.",
+    "turns": [
+      {"user": "Hi", "expect_action": "greet"},
+      {"user": "My salary is 65000", "expect_action": "set_amount"},
+      {"user": "18000", "expect_action": "set_amount"},
+      {"user": "I spend about 7000 on groceries", "expect_action": "set_amount"},
+      {"user": "electricity and internet come to 2500", "expect_action": "set_amount"},
+      {"user": "metro pass is 1200", "expect_action": "set_amount"},
+      {"user": "skip", "expect_action": "skip"},
+      {"user": "10000", "expect_action": "set_amount"},
+      {"user": "show my summary", "expect_action": "summary"}
+    ],
+    "expected_final": {
+      "income": {"Salary": 65000},
+      "expenses": {"Housing": 18000, "Food": 7000, "Utilities": 2500, "Transport": 1200, "Savings": 10000},
+      "skipped": ["Healthcare"]
+    }
+  },
+  {
+    "id": "UC2",
+    "category": "Use case",
+    "title": "Detect and fill missing categories in a loaded profile",
+    "expected_behaviour": "Loading USR-002 reveals missing essentials (Utilities, Healthcare, Savings); the bot asks about each, accepts an answer, a skip, and a savings statement, then gives advice.",
+    "turns": [
+      {"user": "Load profile USR-002", "expect_action": "load_profile"},
+      {"user": "what am I missing?", "expect_action": "ask_missing"},
+      {"user": "my electricity bill is 1600", "expect_action": "set_amount"},
+      {"user": "none", "expect_action": "skip"},
+      {"user": "I'd like to save 8000", "expect_action": "set_amount"},
+      {"user": "any advice?", "expect_action": "advice"}
+    ],
+    "expected_final": {
+      "user_id": "USR-002",
+      "income": {"Salary": 55000},
+      "expenses": {"Housing": 16500, "Food": 5400, "Transport": 2200, "Entertainment": 3500, "Shopping": 4200, "Utilities": 1600, "Savings": 8000},
+      "skipped": ["Healthcare"]
+    }
+  },
+  {
+    "id": "UC3",
+    "category": "Use case",
+    "title": "Apply user corrections and revisions",
+    "expected_behaviour": "Context-dependent ('make it ...'), conversational ('no wait ...') and explicit ('change ... to ...') corrections overwrite the right category; a duplicate entry triggers a replace/add/keep question.",
+    "turns": [
+      {"user": "My salary is 50000", "expect_action": "set_amount"},
+      {"user": "my rent is 12000", "expect_action": "set_amount"},
+      {"user": "Actually make it 13500", "expect_action": "revise_amount"},
+      {"user": "groceries 5000", "expect_action": "set_amount"},
+      {"user": "no wait, groceries are 5500", "expect_action": "revise_amount"},
+      {"user": "I spent 6000 on food", "expect_action": "confirm_replace"},
+      {"user": "replace", "expect_action": "revise_amount"},
+      {"user": "change my salary to 52000", "expect_action": "revise_amount"},
+      {"user": "summary", "expect_action": "summary"}
+    ],
+    "expected_final": {
+      "income": {"Salary": 52000},
+      "expenses": {"Housing": 13500, "Food": 6000}
+    }
+  },
+  {
+    "id": "UC4",
+    "category": "Use case",
+    "title": "Profile summary, advice and acting on the advice",
+    "expected_behaviour": "Loads USR-003, skips the one missing category, shows a breakdown, gives a 50/30/20 recommendation with a concrete amount, the user applies it, and the re-check reports the budget is on track.",
+    "turns": [
+      {"user": "load the USR-003 profile", "expect_action": "load_profile"},
+      {"user": "skip", "expect_action": "skip"},
+      {"user": "give me a breakdown", "expect_action": "summary"},
+      {"user": "any tips to save more?", "expect_action": "advice"},
+      {"user": "set savings to 8400", "expect_action": "revise_amount"},
+      {"user": "advice", "expect_action": "advice"}
+    ],
+    "expected_final": {
+      "user_id": "USR-003",
+      "income": {"Salary": 42000},
+      "expenses": {"Housing": 12000, "Food": 4800, "Utilities": 1800, "Transport": 1400, "Savings": 8400},
+      "skipped": ["Healthcare"]
+    },
+    "expect_final_reply_contains": "within the 50/30/20 guideline"
+  },
+  {
+    "id": "UC5",
+    "category": "Use case",
+    "title": "Clarify missing or invalid information and recover",
+    "expected_behaviour": "An unknown category and a missing amount are asked for; an invalid (negative) answer is rejected while the question stays open; gibberish gets help; the conversation recovers and completes.",
+    "turns": [
+      {"user": "I spent 450 on the gym", "expect_action": "ask_category"},
+      {"user": "entertainment", "expect_action": "set_amount"},
+      {"user": "I pay rent", "expect_action": "ask_amount"},
+      {"user": "-15000", "expect_action": "reprompt"},
+      {"user": "15000", "expect_action": "set_amount"},
+      {"user": "blah blah", "expect_action": "fallback"},
+      {"user": "my salary is 40000", "expect_action": "set_amount"}
+    ],
+    "expected_final": {
+      "income": {"Salary": 40000},
+      "expenses": {"Entertainment": 450, "Housing": 15000}
+    }
+  },
+  {
+    "id": "NEG1",
+    "category": "Negative",
+    "title": "Empty, whitespace-only and over-long input",
+    "expected_behaviour": "Each input is rejected with a reprompt and the state stays empty.",
+    "turns": [
+      {"user": "", "expect_action": "reprompt"},
+      {"user": "    ", "expect_action": "reprompt"},
+      {"user": "LONG_INPUT_600", "expect_action": "reprompt"}
+    ],
+    "expected_final": {"income": {}, "expenses": {}}
+  },
+  {
+    "id": "NEG2",
+    "category": "Negative",
+    "title": "Negative, zero and implausibly large amounts",
+    "expected_behaviour": "Amounts <= 0 or above Rs 1 crore are rejected with an explanation; nothing is stored.",
+    "turns": [
+      {"user": "I spent -500 on food", "expect_action": "error"},
+      {"user": "my rent is 0", "expect_action": "error"},
+      {"user": "rent is 50000000", "expect_action": "error"}
+    ],
+    "expected_final": {"income": {}, "expenses": {}}
+  },
+  {
+    "id": "NEG3",
+    "category": "Negative",
+    "title": "Unknown synthetic profile",
+    "expected_behaviour": "The bot reports the profile does not exist and lists available profiles; no profile is loaded.",
+    "turns": [
+      {"user": "load profile USR-777", "expect_action": "error"}
+    ],
+    "expected_final": {"user_id": null, "income": {}, "expenses": {}}
+  },
+  {
+    "id": "NEG4",
+    "category": "Negative",
+    "title": "Repeated unusable answers to a clarification question",
+    "expected_behaviour": "The bot re-asks twice, then abandons the question gracefully instead of looping; nothing is stored.",
+    "turns": [
+      {"user": "I spent 900 on stuff", "expect_action": "ask_category"},
+      {"user": "hmm", "expect_action": "reprompt"},
+      {"user": "dunno", "expect_action": "reprompt"},
+      {"user": "whatever", "expect_action": "abandon"}
+    ],
+    "expected_final": {"income": {}, "expenses": {}}
+  },
+  {
+    "id": "EDGE1",
+    "category": "Edge",
+    "title": "Topic change while a question is pending",
+    "expected_behaviour": "A summary request abandons the pending amount question; a later complete statement is recorded normally.",
+    "turns": [
+      {"user": "I spent money on fuel", "expect_action": "ask_amount"},
+      {"user": "what's my balance", "expect_action": "summary"},
+      {"user": "petrol is 2000", "expect_action": "set_amount"}
+    ],
+    "expected_final": {"income": {}, "expenses": {"Transport": 2000}}
+  },
+  {
+    "id": "EDGE2",
+    "category": "Edge",
+    "title": "Indian number formats and currency symbols",
+    "expected_behaviour": "'1.5 lakh', '₹35,000' and '12k' are parsed to 150000, 35000 and 12000.",
+    "turns": [
+      {"user": "my salary is 1.5 lakh", "expect_action": "set_amount"},
+      {"user": "rent ₹35,000", "expect_action": "set_amount"},
+      {"user": "food 12k", "expect_action": "set_amount"}
+    ],
+    "expected_final": {"income": {"Salary": 150000}, "expenses": {"Housing": 35000, "Food": 12000}}
+  },
+  {
+    "id": "EDGE3",
+    "category": "Edge",
+    "title": "Duplicate entry: add on top, then keep",
+    "expected_behaviour": "A second amount for an existing category asks replace/add/keep; 'add' sums the amounts and 'keep' leaves them unchanged.",
+    "turns": [
+      {"user": "Load profile USR-001", "expect_action": "load_profile"},
+      {"user": "I spent 2000 on food", "expect_action": "confirm_replace"},
+      {"user": "add it on top", "expect_action": "add_on_top"},
+      {"user": "I spent 500 on food", "expect_action": "confirm_replace"},
+      {"user": "keep", "expect_action": "keep"}
+    ],
+    "expected_final": {
+      "user_id": "USR-001",
+      "income": {"Salary": 75000, "Freelance": 12000},
+      "expenses": {"Housing": 22000, "Food": 10600, "Utilities": 3200, "Transport": 2800, "Healthcare": 1500, "Entertainment": 2400, "Savings": 15000}
+    }
+  },
+  {
+    "id": "EDGE4",
+    "category": "Edge",
+    "title": "Reset clears the session",
+    "expected_behaviour": "'start over' discards the loaded profile and budget.",
+    "turns": [
+      {"user": "Load profile USR-001", "expect_action": "load_profile"},
+      {"user": "start over", "expect_action": "reset"}
+    ],
+    "expected_final": {"user_id": null, "income": {}, "expenses": {}}
+  }
+]
