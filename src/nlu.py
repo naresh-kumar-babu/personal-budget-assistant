@@ -10,10 +10,9 @@ from src.data_loader import load_budget_categories
 
 _USER_ID_PATTERN = re.compile(r"\b(USR-\d{3})\b", re.IGNORECASE)
 _AMOUNT_PATTERN = re.compile(
-    r"(?:rs\.?|inr|usd|[$₹€])?\s*(-?\d[\d,]*(?:\.\d+)?)\s*(k|lakhs?|lacs?)?\b",
+    r"(?:rs\.?|inr|usd|[$₹€])?\s*(-?\d[\d,]*(?:\.\d+)?)\s*(k)?\b",
     re.IGNORECASE,
 )
-_MULTIPLIERS = {"k": 1_000.0, "lakh": 100_000.0, "lakhs": 100_000.0, "lac": 100_000.0, "lacs": 100_000.0}
 
 _REVISION_KEYWORDS = (
     "change",
@@ -24,30 +23,6 @@ _REVISION_KEYWORDS = (
     "actually",
     "instead",
     "set",
-    "went up",
-    "went down",
-    "increased",
-    "decreased",
-    "reduced",
-)
-# Conversational correction markers; they signal a revision only with an amount.
-_CORRECTION_MARKERS = re.compile(
-    r"^\s*(no|nope|sorry|oops|wait)\b|\bi meant\b", re.IGNORECASE
-)
-_ADVICE_KEYWORDS = (
-    "advice",
-    "advise",
-    "recommend",
-    "recommendation",
-    "recommendations",
-    "suggest",
-    "suggestion",
-    "suggestions",
-    "tip",
-    "tips",
-    "cut back",
-    "cut down",
-    "save more",
 )
 _SUMMARY_KEYWORDS = (
     "summary",
@@ -59,21 +34,8 @@ _SUMMARY_KEYWORDS = (
     "saving",
     "breakdown",
     "status",
-    "left over",
-    "leftover",
 )
-_MISSING_KEYWORDS = (
-    "missing",
-    "incomplete",
-    "forgot",
-    "forget",
-    "forgotten",
-    "left out",
-    "not entered",
-    "not added",
-    "haven't entered",
-    "haven't added",
-)
+_MISSING_KEYWORDS = ("missing", "left", "remaining", "incomplete", "forgot")
 _INCOME_KEYWORDS = (
     "income",
     "earn",
@@ -98,18 +60,7 @@ _EXPENSE_KEYWORDS = (
     "groceries",
     "budget",
 )
-_SKIP_KEYWORDS = (
-    "skip",
-    "none",
-    "no",
-    "not applicable",
-    "n/a",
-    "pass",
-    "don't have",
-    "do not have",
-    "doesn't apply",
-    "does not apply",
-)
+_SKIP_KEYWORDS = ("skip", "none", "no", "not applicable", "n/a", "pass")
 _GREETING_KEYWORDS = ("hi", "hello", "hey", "help", "start")
 
 
@@ -143,7 +94,7 @@ def extract_amount(text: str) -> float | None:
     text_without_user_id = _USER_ID_PATTERN.sub("", text)
     for match in _AMOUNT_PATTERN.finditer(text_without_user_id):
         num_str = match.group(1).replace(",", "")
-        multiplier = _MULTIPLIERS.get((match.group(2) or "").lower(), 1.0)
+        multiplier = 1000.0 if match.group(2) else 1.0
         try:
             return round(float(num_str) * multiplier, 2)
         except ValueError:
@@ -199,20 +150,15 @@ def parse_utterance(
     amount = extract_amount(cleaned)
     category, inferred_type = extract_category(cleaned, config)
 
-    # Rules are ordered from most to least specific; the first match wins.
     if user_id and ("load" in cleaned.lower() or "switch" in cleaned.lower() or "profile" in cleaned.lower()):
         intent = "load_profile"
     elif _contains_any(cleaned, _SKIP_KEYWORDS) and amount is None and category is None:
         intent = "skip_category"
-    elif _contains_any(cleaned, _ADVICE_KEYWORDS) and amount is None:
-        intent = "get_advice"
     elif _contains_any(cleaned, _MISSING_KEYWORDS):
         intent = "check_missing"
     elif _contains_any(cleaned, _SUMMARY_KEYWORDS) and amount is None:
         intent = "query_summary"
     elif _contains_any(cleaned, _REVISION_KEYWORDS) and (amount is not None or category is not None):
-        intent = "revise_amount"
-    elif _CORRECTION_MARKERS.search(cleaned) and amount is not None:
         intent = "revise_amount"
     elif inferred_type == "income" or (_contains_any(cleaned, _INCOME_KEYWORDS) and amount is not None):
         intent = "add_income"
