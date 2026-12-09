@@ -75,12 +75,12 @@ python -m scripts.evaluate_dialogue --repeats 5    # 13 end-to-end scenarios + l
 ```
 
 `evaluate_dialogue` also regenerates `docs/transcripts.md` and `docs/test_results.md`. Figures and
-the DOCX report need the dev extras:
+the technical report need the dev extras:
 
 ```bash
 pip install -r requirements-dev.txt
 python -m scripts.make_figures                     # docs/figures/*.png
-python -m scripts.build_report                     # docs/report/Technical_Report_Phase1.docx (git-ignored)
+python -m scripts.build_report                     # docs/report/Technical_Report_Phase1.pdf + .html (git-ignored)
 ```
 
 ## Repository structure
@@ -112,7 +112,7 @@ personal-budget-assistant/
 │   ├── contribution_matrix.md# D5 module ownership and contribution matrix
 │   └── figures/              # architecture, pipeline, state machine, NLU results
 ├── requirements.txt          # pytest (pinned)
-├── requirements-dev.txt      # + matplotlib, python-docx (figures/report only)
+├── requirements-dev.txt      # + matplotlib, Pygments, PyMuPDF (figures/report only)
 ├── pyproject.toml
 └── .env.example
 ```
@@ -134,8 +134,9 @@ based on rules of thumb, not personal financial advice.
 
 ## Reproducibility
 
-* Python 3.12.10 (developed and tested), requires >= 3.10; pytest 9.2.0; matplotlib 3.10.9 and
-  python-docx 1.2.0 for figures/report only.
+* Python 3.12.10 (developed and tested), requires >= 3.10; pytest 9.2.0; matplotlib 3.10.9,
+  Pygments 2.21.0 and PyMuPDF 1.26.7 for figures/report only. The report PDF is printed by a
+  headless Microsoft Edge or Google Chrome (set `PBA_BROWSER` if it is not found).
 * The NLU and dialogue manager are deterministic (no models, no randomness, no network), so
   evaluation numbers reproduce exactly. Latency varies by machine; the scripts record the
   environment in `results/dialogue_eval.json`.

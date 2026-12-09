@@ -1,4 +1,5 @@
-# Extra tools used only to regenerate report figures and the DOCX report.
+# Extra tools used only to regenerate the report figures and the technical report (PDF).
 -r requirements.txt
 matplotlib==3.10.9
-python-docx==1.2.0
+pygments==2.21.0
+pymupdf==1.26.7

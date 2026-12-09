@@ -7,7 +7,7 @@ dependencies = []  # standard library only
 
 [project.optional-dependencies]
 test = ["pytest==9.2.0"]
-dev = ["pytest==9.2.0", "matplotlib==3.10.9", "python-docx==1.2.0"]
+dev = ["pytest==9.2.0", "matplotlib==3.10.9", "pygments==2.21.0", "pymupdf==1.26.7"]
 
 [project.scripts]
 budget-assistant = "src.cli:main"
