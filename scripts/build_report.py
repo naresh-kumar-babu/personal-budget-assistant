@@ -246,10 +246,10 @@ def cover(doc):
          align=WD_ALIGN_PARAGRAPH.CENTER, space_after=24)
     table(doc, [
         ["Member", "Name", "Registration No.", "Owned module"],
-        ["Member 1", "[Name]", "[Reg]", "M1 - Data layer and persistence"],
-        ["Member 2", "[Name]", "[Reg]", "M2 - NLU and NLU evaluation"],
-        ["Member 3", "[Name]", "[Reg]", "M3 - Dialogue state and dialogue manager"],
-        ["Member 4", "[Name]", "[Reg]", "M4 - Advisor, interface and end-to-end evaluation"],
+        ["Member 1", "NARESH KUMAR B", "2025AA05095", "M1 - Data layer and persistence"],
+        ["Member 2", "CHETHAN S", "2025AA05407", "M2 - NLU and NLU evaluation"],
+        ["Member 3", "CHARU SHUKLA", "2024AC05823", "M3 - Dialogue state and dialogue manager"],
+        ["Member 4", "SUMUKH S", "2025AA05405", "M4 - Advisor, interface and end-to-end evaluation"],
     ], [2.2, 4.3, 3.3, 7.2], size=10)
     para(doc, f"GitHub repository: {REPO_URL} (tag `assignment-1`)", size=10,
          align=WD_ALIGN_PARAGRAPH.CENTER, space_after=2)
