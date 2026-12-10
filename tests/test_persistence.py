@@ -48,6 +48,7 @@ def test_session_names_are_validated(tmp_path):
         json.dumps({"schema_version": 99, "state": {}}),
         json.dumps({"schema_version": 1}),
         json.dumps({"schema_version": 1, "state": {"expenses": {"Food": -5}}}),
+        json.dumps({"schema_version": 1, "state": {"expenses": {"Food": True}}}),
     ],
 )
 def test_corrupt_sessions_raise_clear_error(tmp_path, content):

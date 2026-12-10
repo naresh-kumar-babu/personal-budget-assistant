@@ -9,7 +9,9 @@ raises ``SessionError`` with a clear message instead of crashing the assistant.
 from __future__ import annotations
 
 import csv
+import io
 import json
+import math
 import os
 import re
 import tempfile
@@ -52,6 +54,7 @@ def _atomic_write_text(path: Path, text: str) -> None:
 
 
 def save_session(state: DialogueState, path: Path) -> Path:
+    """Persist a dialogue state atomically as versioned JSON."""
     payload = {
         "schema_version": SCHEMA_VERSION,
         "saved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -62,6 +65,7 @@ def save_session(state: DialogueState, path: Path) -> Path:
 
 
 def load_session(path: Path) -> DialogueState:
+    """Load and validate a saved JSON session, raising SessionError on corruption."""
     if not path.exists():
         raise SessionError(f"No saved session at {path}.")
     try:
@@ -77,7 +81,13 @@ def load_session(path: Path) -> DialogueState:
         state = DialogueState.from_dict(payload["state"])
         for bucket in (state.income, state.expenses):
             for category, amount in bucket.items():
-                if not isinstance(category, str) or not isinstance(amount, (int, float)) or amount <= 0:
+                if (
+                    not isinstance(category, str)
+                    or isinstance(amount, bool)
+                    or not isinstance(amount, (int, float))
+                    or not math.isfinite(amount)
+                    or amount <= 0
+                ):
                     raise ValueError(f"invalid amount for {category!r}: {amount!r}")
     except (KeyError, TypeError, ValueError) as exc:
         raise SessionError(f"Session file {path.name} is corrupt: {exc}") from exc
@@ -85,18 +95,18 @@ def load_session(path: Path) -> DialogueState:
 
 
 def export_budget_csv(state: DialogueState, path: Path) -> Path:
-    """Write the current budget as CSV rows: type, category, monthly_amount."""
+    """Write the current budget atomically as CSV rows: type, category, monthly_amount."""
     rows = [("income", c, a) for c, a in state.income.items()] + [
         ("expense", c, a) for c, a in state.expenses.items()
     ]
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.writer(handle)
-        writer.writerow(["type", "category", "monthly_amount"])
-        for tx_type, category, amount in rows:
-            writer.writerow([tx_type, category, f"{amount:.2f}"])
-        summary = state.summary()
-        writer.writerow(["total", "income", f"{summary['total_income']:.2f}"])
-        writer.writerow(["total", "expenses", f"{summary['total_expenses']:.2f}"])
-        writer.writerow(["total", "net_balance", f"{summary['net_balance']:.2f}"])
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(["type", "category", "monthly_amount"])
+    for tx_type, category, amount in rows:
+        writer.writerow([tx_type, category, f"{amount:.2f}"])
+    summary = state.summary()
+    writer.writerow(["total", "income", f"{summary['total_income']:.2f}"])
+    writer.writerow(["total", "expenses", f"{summary['total_expenses']:.2f}"])
+    writer.writerow(["total", "net_balance", f"{summary['net_balance']:.2f}"])
+    _atomic_write_text(path, buffer.getvalue())
     return path
