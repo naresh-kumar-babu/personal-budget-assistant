@@ -11,7 +11,7 @@ the user can act on.
 |---|---|
 | Runtime dependencies | **None** (Python 3.10+ standard library) |
 | Interface | Command-line chat: `python -m src.cli` |
-| Tests | 79 automated tests (`python -m pytest`) |
+| Tests | 80 automated tests (`python -m pytest`) |
 | Phase I results | 13/13 scenario tests pass (5 use cases + 8 negative/edge); held-out NLU intent accuracy 86.9% |
 | Phase I tag | `assignment-1` |
 
@@ -68,7 +68,7 @@ and synthetic profiles ("Load profile USR-001" / USR-002 / USR-003).
 ## Running tests and evaluation
 
 ```bash
-python -m pytest -v                                # 79 unit + scenario tests
+python -m pytest -v                                # 80 unit + scenario tests
 python -m scripts.evaluate_nlu --split test        # NLU metrics on the held-out test set
 python -m scripts.evaluate_nlu --split dev         # NLU metrics on the development set
 python -m scripts.evaluate_dialogue --repeats 5    # 13 end-to-end scenarios + latency

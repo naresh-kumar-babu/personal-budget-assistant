@@ -52,7 +52,7 @@ correctness of state and action is what matters, not wording similarity.
 
 ### Automated tests (`python -m pytest -v`)
 
-* 79 unit and scenario tests across data loading, NLU, dialogue manager, advisor, persistence, CLI and
+* 80 unit and scenario tests across data loading, NLU, dialogue manager, advisor, persistence, CLI and
   formatting, including 2+ negative and edge tests per module.
 
 ## Results
@@ -85,7 +85,7 @@ is an expense verb).
 | Task success rate | 100% |
 | Turn action accuracy | 100% (61 turns) |
 | Average turns per scenario | 4.69 |
-| Mean / p95 latency per turn | about 0.4 ms / about 1.7 ms (see `results/dialogue_eval.json` for the exact run) |
+| Mean / p95 latency per turn | about 0.35 ms / about 1.1 ms (see `results/dialogue_eval.json` for the exact run) |
 | Deterministic across 5 repeats | Yes |
 
 The full test table with expected vs actual output is in `docs/test_results.md`. The full
@@ -100,6 +100,7 @@ transcripts are in `docs/transcripts.md`.
 | "I earn 50k" given in reply to a category question kept the old amount | Manual transcript review | A restated amount replaces the pending amount |
 | "how much money is left" was classified as `check_missing` | Dev-set NLU evaluation | "left" alone now means summary; only "left out" means missing |
 | "1.2 lakh" parsed as 1.2 | Dev-set NLU evaluation | `lakh`/`lakhs`/`lac` multipliers added |
+| A saved session with `{"Food": true}` or `Infinity` as an amount loaded without error (`true` counts as 1 in Python) | Persistence code review and a new corrupt-session test | `load_session` rejects booleans and non-finite amounts; CSV export now uses the same atomic write as sessions |
 
 ## Current limitations (known constraints)
 

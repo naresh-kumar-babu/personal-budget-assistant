@@ -26,8 +26,8 @@ conversation, and ends with a complete monthly budget and concrete next steps.
 | 2 | Read amounts exactly | Amount accuracy on the held-out NLU test set | >= 98% | 100% |
 | 3 | Finish the task correctly | Scenarios whose final budget state is correct | 100% of 13 | 13/13 |
 | 4 | Choose the right action each turn | Turn action accuracy over the scenarios | >= 95% | 100% (61 turns) |
-| 5 | Feel instant | Mean time per turn | < 100 ms | about 0.4 ms |
-| 6 | Stay reliable as the code changes | Automated tests passing | 100% | 79 passed |
+| 5 | Feel instant | Mean time per turn | < 100 ms | about 0.35 ms |
+| 6 | Stay reliable as the code changes | Automated tests passing | 100% | 80 passed |
 
 ## Functional requirements
 

@@ -61,15 +61,20 @@ SUBTITLE = "A Task-Oriented Conversational AI System for Monthly Budgeting"
 # (file name in docs/screenshots/, what it must show)
 SCREENSHOTS = [
     ("01_prayogshala_setup.png",
-     "BITS Prayogshala terminal: repository cloned, `git log --oneline -5` and `git tag` showing "
-     "`assignment-1`, `python --version` and `pip install -r requirements.txt`"),
+     "BITS Prayogshala, Conversational AI lab (AIMLCZG521, JupyterLab terminal on an NVIDIA RTX 3090 "
+     "pod): the repository cloned from GitHub, Python 3.12.3, `pip install -r requirements.txt` "
+     "succeeding and the latest commits (`git log --oneline -5`)"),
     ("02_prayogshala_pytest.png",
-     "BITS Prayogshala: `python -m pytest -v` with every test passing"),
+     "BITS Prayogshala: `python -m pytest -v` on Linux, Python 3.12.3. All 80 collected tests pass; "
+     "the middle of the long list is omitted with `head`/`tail` so the header and the summary fit one screen"),
     ("03_prayogshala_cli.png",
-     "BITS Prayogshala: `python -m src.cli` started and running a use case (for example UC3, corrections)"),
+     "BITS Prayogshala: `python -m src.cli` running UC3. \"Actually make it 13500\" corrects Housing, "
+     "the category last discussed, and \"no wait, groceries are 5500\" corrects Food; while income is "
+     "missing the assistant keeps asking for it"),
     ("04_prayogshala_evaluation.png",
-     "BITS Prayogshala: summaries of `python -m scripts.evaluate_nlu --split test` and "
-     "`python -m scripts.evaluate_dialogue`"),
+     "BITS Prayogshala: `python -m scripts.evaluate_nlu --split test` (summary table: 86.9% intent "
+     "accuracy, 100% amount accuracy on the held-out set) and `python -m scripts.evaluate_dialogue "
+     "--repeats 5` (13/13 scenarios, 100% turn action accuracy, 305 timed turns)"),
 ]
 
 # What each test file covers (the number of tests comes from the live pytest run).
@@ -462,7 +467,8 @@ pre.term { font-family: 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace
 .tag { font-size: 7pt; color: #5b6573; margin: -1pt 0 4pt 2pt; break-before: avoid; }
 .verdict { font-size: 8.8pt; margin: 0 0 12pt; text-align: left; }
 .shot-missing { border: 1.2pt dashed #c9a400; background: #fffbe0; padding: 10pt; margin: 4pt 0 12pt; font-size: 9pt; break-inside: avoid; }
-figure.shot img { border: 0.8pt solid #9aa4b2; }
+figure.shot img { width: 68%; border: 0.8pt solid #9aa4b2; }
+figure.shot figcaption { width: 68%; margin-left: auto; margin-right: auto; }
 .toc { margin-top: 4pt; }
 .toc a { display: flex; color: #1d2330; }
 .toc-l1 { font-weight: 700; margin-top: 5pt; font-size: 10.4pt; }
@@ -986,7 +992,10 @@ def build_html(ctx: dict[str, Any], pages: dict[str, int] | None) -> tuple[str, 
         r.log("> type exports\\report_demo.csv\n" + ev["export_csv"].rstrip(), "The exported CSV budget")
     r.log(ev["cli_debug"], "`--debug` output: NLU intent, system action and the full dialogue state after each turn")
     r.p("The project was developed and tested on **BITS Prayogshala**, as the brief requires " + cite("brief") + ". "
-        "The screenshots below were taken there.")
+        "The screenshots below were taken in the course's Prayogshala lab (AIMLCZG521 Conversational AI, "
+        "GPU lab with a JupyterLab terminal). The repository was cloned fresh from GitHub and run unchanged; "
+        "the assistant needs no GPU, so the results match the runs above. Latency differs slightly "
+        "between machines, which is expected.")
     for name, what in SCREENSHOTS:
         r.screenshot(name, what)
 
