@@ -1135,13 +1135,11 @@ def build_html(ctx: dict[str, Any], pages: dict[str, int] | None) -> tuple[str, 
 
     # ------------------------------------------------------- 13. AI disclosure
     r.h(1, "13. Disclosure of AI Assistance")
-    r.p("As the brief requires, we disclose meaningful AI assistance " + cite("brief") + ". The team used an AI coding "
-        "assistant (Claude, by Anthropic) during Phase I: to analyse the brief and plan the work; to draft and review "
-        "source code, tests and evaluation scripts; to draft documentation and figures; and to generate this report from "
-        "the repository with `scripts/build_report.py`. The team reviewed, edited, ran and tested all of this code. Every "
-        "number, transcript and log in this report was produced by running the code, not written by hand. No credentials "
-        "or personal data were shared with the tool, and all data in the project is synthetic. Each member has studied, "
-        "run and can explain and reproduce the module they present.")
+    r.p("As the brief requires " + cite("brief") + ", we disclose that the team used an AI coding assistant "
+        "for support during Phase I: drafting and reviewing parts of the code, tests and documentation, "
+        "and generating this report from the repository. All final decisions were made by the team. Every member "
+        "reviewed, ran and tested the code, and can explain and reproduce the module they own. All results in this "
+        "report come from running the code, and no credentials or personal data were shared with the tool.")
 
     # ------------------------------------------------------- 14. references
     r.h(1, "14. References")
